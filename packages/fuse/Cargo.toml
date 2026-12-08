@@ -1,0 +1,33 @@
+[package]
+name = "rift-fuse"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "rift-fuse: the process behind `rift mount` (P11.1)"
+
+[[bin]]
+name = "rift-fuse"
+path = "src/main.rs"
+
+[dependencies]
+diffy = "0.4"
+fuser = { version = "0.15", default-features = false, features = ["abi-7-9"] }
+hex = "0.4"
+ignore = "0.4"
+libc = "0.2"
+md-5 = "0.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+signal-hook = "0.3"
+ureq = { version = "2", features = ["json"] }
+url = "2"
+
+[dev-dependencies]
+tempfile = "3"
+tiny_http = "0.12"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
+codegen-units = 1

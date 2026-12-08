@@ -1,0 +1,14 @@
+{
+  "Version": "2012-10-17",
+  "Comment": "Rift bucket: deny any request that is not over TLS. Block Public Access is set separately (see README).",
+  "Statement": [
+    {
+      "Sid": "DenyInsecureTransport",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "s3:*",
+      "Resource": ["arn:aws:s3:::RIFT_BUCKET", "arn:aws:s3:::RIFT_BUCKET/*"],
+      "Condition": { "Bool": { "aws:SecureTransport": "false" } }
+    }
+  ]
+}

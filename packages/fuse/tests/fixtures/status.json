@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "pid": 4242,
+  "state": "ready",
+  "mountpoint": "/home/user/work",
+  "space": "team",
+  "branch": "agent/bot/work",
+  "writable": false,
+  "read_only_reason": "role read cannot write",
+  "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "staged": 2,
+  "foreign_staged": [
+    "other.txt"
+  ],
+  "unsent": [
+    {
+      "path": "a.txt",
+      "since": 1
+    }
+  ],
+  "conflicts": [
+    {
+      "path": "b.txt",
+      "copy": "b (conflict 20261125T010203Z bot).txt",
+      "at": 2
+    }
+  ],
+  "merges": [
+    {
+      "path": "c.txt",
+      "at": 3
+    }
+  ],
+  "last_commit": {
+    "at": 4,
+    "result": "foreign_staged",
+    "count": 2
+  },
+  "autocommit_note": "server too old",
+  "updated_at": 5
+}

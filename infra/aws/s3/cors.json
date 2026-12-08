@@ -1,0 +1,12 @@
+{
+  "Comment": "Only needed for browser clients. The CLI does not use CORS. Replace the origin when a web UI exists.",
+  "CORSRules": [
+    {
+      "AllowedOrigins": ["https://RIFT_WEB_ORIGIN"],
+      "AllowedMethods": ["GET", "PUT"],
+      "AllowedHeaders": ["*"],
+      "ExposeHeaders": ["ETag"],
+      "MaxAgeSeconds": 300
+    }
+  ]
+}

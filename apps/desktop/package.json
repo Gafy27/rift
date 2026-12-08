@@ -1,0 +1,15 @@
+{
+  "name": "@rift/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Rift desktop app (Phase 7): one window, tabs, and the rift CLI for sync",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "check": "node --check src/app.js && cargo check --manifest-path src-tauri/Cargo.toml",
+    "test": "node test/ui.test.mjs && cargo test --manifest-path src-tauri/Cargo.toml"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

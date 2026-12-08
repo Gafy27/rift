@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "api": "https://api.example.test",
+  "insecure": false,
+  "space": "team",
+  "branch": "agent/bot/work",
+  "principal": "bot",
+  "mountpoint": "/home/user/work",
+  "writable": true,
+  "read_only_reason": null,
+  "credentials": {
+    "source": "agent",
+    "env_var": "RIFT_KEY",
+    "config_dir": "/home/user/.config/rift",
+    "service": "rift",
+    "secret_tool": "secret-tool",
+    "account_slot": "@account",
+    "refresh_slot": "@refresh",
+    "agent_slots": [
+      "@agent",
+      "team"
+    ]
+  },
+  "dirs": {
+    "cache": "/home/user/.rift/mount-cache",
+    "state": "/home/user/.rift/mounts/state",
+    "run": "/home/user/.rift/mounts/run"
+  },
+  "rule_files": [
+    ".riftignore",
+    ".gitignore"
+  ],
+  "tree_page_size": 1000,
+  "changes_page_size": 1000,
+  "settings": {
+    "poll_ms": 3000,
+    "poll_backoff_max_ms": 30000,
+    "kernel_ttl_ms": 1000,
+    "cache_bytes": 10737418240,
+    "cache_low_water_percent": 90,
+    "workers": 4,
+    "api_timeout_ms": 30000,
+    "transfer_timeout_ms": 300000,
+    "uncached_read_timeout_ms": 15000,
+    "download_attempts": 2,
+    "merge_attempts": 3,
+    "merge_max_bytes": 33554432,
+    "binary_probe_bytes": 8192,
+    "max_file_bytes": 5368709120,
+    "unsent_retry_ms": [
+      1000,
+      5000,
+      30000
+    ],
+    "autocommit_delay_ms": 10000,
+    "autocommit_retry_ms": 60000,
+    "commit_message": "rift mount: {count} change(s)",
+    "conflict_label": "conflict",
+    "junk_patterns": [
+      "*.swp",
+      "*.swo",
+      "*.swx",
+      "*~",
+      ".#*",
+      "\\#*#",
+      "4913",
+      ".DS_Store",
+      "._*",
+      "Thumbs.db",
+      ".~lock.*#"
+    ],
+    "file_mode": 420,
+    "dir_mode": 493,
+    "session_renew_seconds": 300,
+    "status_list_max": 100
+  }
+}

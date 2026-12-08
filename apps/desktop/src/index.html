@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rift</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <nav id="tabs" aria-label="Tabs"></nav>
+    <header id="topbar">
+      <div id="space">
+        <span id="space-name">Rift</span>
+        <span id="branch"></span>
+      </div>
+      <button id="chip" type="button" hidden title="Show changes"></button>
+      <div id="actions">
+        <button type="button" data-action="pull" title="Read the branch. Writes no file.">Pull</button>
+        <button type="button" data-action="push" title="Send local edits. Writes no file.">Push</button>
+        <button type="button" data-action="sync" title="Pull, then push.">Sync</button>
+      </div>
+    </header>
+    <div id="notice" role="status" hidden></div>
+    <main id="view"></main>
+    <script src="app.js"></script>
+  </body>
+</html>

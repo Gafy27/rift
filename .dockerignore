@@ -1,0 +1,17 @@
+# Keep secrets, local state and build leftovers out of the image.
+.env
+.env.*
+**/.env
+**/.env.*
+**/.env.local
+**/node_modules
+**/.next
+**/*.tsbuildinfo
+**/public/cli/rift.mjs
+**/public/cli/rift-fuse*
+packages/fuse/target
+.rift
+**/*.log
+.git
+infra/lakefs
+infra/aws/**/*.json

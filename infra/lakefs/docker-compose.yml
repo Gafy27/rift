@@ -1,0 +1,76 @@
+# Local development stack: Postgres (lakeFS metadata + Rift tables), MinIO (S3 stand-in), lakeFS 1.86.0.
+# lakeFS uses host networking so the presigned URLs it issues point at localhost:9000, which the CLI can reach.
+# Production runs lakeFS on ECS with the real S3 bucket and an IAM role (see ../aws/README.md).
+#
+#   cp .env.example .env   # optional; defaults below are dev-only
+#   docker compose up -d
+#   ./bootstrap-lakefs.sh  # creates the lakeFS admin and writes apps/api/.env.local
+
+name: rift-local
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: rift
+      POSTGRES_PASSWORD: riftdev
+      POSTGRES_DB: lakefs
+    ports:
+      # Host port 55432: 5432 is already used on this machine by other projects.
+      - "55432:5432"
+    volumes:
+      - ./init:/docker-entrypoint-initdb.d:ro
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rift -d lakefs"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  minio:
+    # Pinned MinIO server already present locally; the upstream minio/minio tags are not on Docker Hub any more.
+    image: vortex-test-minio:RELEASE.2025-10-15T17-29-55Z
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      # Host ports 19000/19001: 9000/9001 are already used on this machine by other projects.
+      - "19000:9000"
+      - "19001:9001"
+    volumes:
+      - miniodata:/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9000/minio/health/live"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  lakefs:
+    image: treeverse/lakefs:1.86.0
+    network_mode: host
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    command: run
+    environment:
+      LAKEFS_DATABASE_TYPE: postgres
+      LAKEFS_DATABASE_POSTGRES_CONNECTION_STRING: postgres://rift:riftdev@localhost:55432/lakefs?sslmode=disable
+      LAKEFS_AUTH_ENCRYPT_SECRET_KEY: devonly-lakefs-encrypt-secret-change-me
+      LAKEFS_BLOCKSTORE_TYPE: s3
+      LAKEFS_BLOCKSTORE_S3_REGION: us-east-1
+      LAKEFS_BLOCKSTORE_S3_ENDPOINT: http://localhost:19000
+      LAKEFS_BLOCKSTORE_S3_FORCE_PATH_STYLE: "true"
+      LAKEFS_BLOCKSTORE_S3_CREDENTIALS_ACCESS_KEY_ID: minioadmin
+      LAKEFS_BLOCKSTORE_S3_CREDENTIALS_SECRET_ACCESS_KEY: minioadmin
+      # Spec: presigned URLs live 5 minutes and cover only the requested object.
+      LAKEFS_BLOCKSTORE_S3_PRE_SIGNED_EXPIRY: 5m
+      LAKEFS_STATS_ENABLED: "false"
+      LAKEFS_LOGGING_LEVEL: info
+      LAKEFS_GATEWAYS_S3_FALLBACK_URL: ""
+
+volumes:
+  pgdata:
+  miniodata:

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rift Desktop</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="wallpaper"></div>
+
+  <!-- Desktop icons (spaces) -->
+  <div id="desktop-icons"></div>
+
+  <!-- Windows layer -->
+  <div id="windows"></div>
+
+  <!-- Search overlay -->
+  <div id="search-overlay" class="hidden">
+    <div id="search-box">
+      <div id="search-input-row">
+        <span class="search-glyph">⌕</span>
+        <input id="search-input" type="text" placeholder="Search all spaces…" autocomplete="off">
+        <kbd>esc</kbd>
+      </div>
+      <div id="search-results"></div>
+      <div id="search-footer">
+        <span class="sf-item">⌘K to toggle</span>
+        <span class="sf-item" id="search-scope">all spaces · server index @ <span id="search-head">a3f9c21</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dock -->
+  <div id="dock-wrap">
+    <div id="dock"></div>
+  </div>
+
+  <!-- Status pill -->
+  <div id="status-pill" title="rift sync daemon">
+    <span class="dot ok"></span><span id="status-text">Synced 2 min ago</span>
+  </div>
+
+<script src="mock-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

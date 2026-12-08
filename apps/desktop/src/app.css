@@ -1,0 +1,500 @@
+/* Light grey and white. Subtle borders, neutral selected states, no purple (P7.1 visual acceptance). */
+:root {
+  --bg: #ffffff;
+  --panel: #f5f5f7;
+  --hover: #efeff2;
+  --selected: #e7e7ec;
+  --line: #e2e2e7;
+  --text: #1d1d21;
+  --muted: #6b6b75;
+  --accent-ink: #3a3a42;
+  --add-bg: #eaf5ea;
+  --add-text: #1f4d1f;
+  --del-bg: #fbeeee;
+  --del-text: #7a2a2a;
+  --hunk-bg: #f1f1f4;
+  --error-bg: #fbeaea;
+  --error-text: #7a2a2a;
+  --ahead-bg: #e8f2e9;
+  --behind-bg: #e9eef6;
+  --conflict-bg: #fbeaea;
+  --radius: 8px;
+  color-scheme: light;
+  font-size: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: grid;
+  grid-template-rows: auto auto auto 1fr;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 5px 12px;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: var(--hover);
+}
+
+button:disabled {
+  color: #a6a6ae;
+  cursor: default;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--selected);
+  outline-offset: 1px;
+}
+
+/* --- tab bar ------------------------------------------------------------------ */
+
+#tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  padding: 0 8px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 220px;
+  padding: 7px 10px;
+  border-radius: 6px 6px 0 0;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.tab:hover {
+  background: var(--hover);
+}
+
+.tab.active {
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: inset 0 2px 0 var(--accent-ink);
+}
+
+.tab-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tab-close {
+  border: 0;
+  background: none;
+  padding: 0 4px;
+  line-height: 1;
+  color: var(--muted);
+}
+
+.tab-close:hover {
+  background: var(--selected);
+  color: var(--text);
+}
+
+/* --- top bar: the only other chrome -------------------------------------------- */
+
+#topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+#space {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+#space-name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#branch {
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+#chip {
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12px;
+  background: var(--panel);
+  white-space: nowrap;
+}
+
+#chip[data-state="pending"] {
+  background: var(--behind-bg);
+}
+
+#chip[data-state="offline"] {
+  color: var(--muted);
+}
+
+#actions {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+}
+
+/* --- notice -------------------------------------------------------------------- */
+
+#notice {
+  padding: 6px 16px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+#notice.error {
+  background: var(--error-bg);
+  color: var(--error-text);
+}
+
+/* --- view ---------------------------------------------------------------------- */
+
+#view {
+  overflow: auto;
+  padding: 16px 20px;
+  min-height: 0;
+}
+
+h1 {
+  font-size: 18px;
+  margin: 0 0 12px;
+}
+
+h2 {
+  font-size: 14px;
+  margin: 16px 0 8px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.error {
+  color: var(--error-text);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 40px;
+}
+
+.primary {
+  background: var(--accent-ink);
+  border-color: var(--accent-ink);
+  color: #ffffff;
+}
+
+.primary:hover:not(:disabled) {
+  background: #2a2a30;
+}
+
+/* Spaces on Home */
+
+.toolbar {
+  margin-bottom: 12px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+.space-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px;
+  text-align: left;
+  border-radius: var(--radius);
+}
+
+.folder-icon svg,
+.row-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: #8a8a94;
+  display: block;
+}
+
+.folder-icon svg {
+  width: 30px;
+  height: 30px;
+  margin-bottom: 6px;
+}
+
+.row-icon svg {
+  fill: none;
+  stroke: #8a8a94;
+  stroke-width: 1.5;
+}
+
+.row-icon svg path[d^="M3"] {
+  fill: #8a8a94;
+  stroke: none;
+}
+
+.card-name {
+  font-weight: 600;
+}
+
+.card-sub {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Folders and changes */
+
+.crumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.crumbs button {
+  border: 0;
+  padding: 2px 4px;
+  background: none;
+}
+
+.crumbs .sep {
+  color: var(--muted);
+}
+
+.files {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.files li + li {
+  border-top: 1px solid var(--line);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  padding: 8px 12px;
+  text-align: left;
+}
+
+.row .name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row .meta {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.row:hover:not(:disabled) {
+  background: var(--hover);
+}
+
+.badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--muted);
+}
+
+.badge.ahead {
+  background: var(--ahead-bg);
+}
+
+.badge.behind {
+  background: var(--behind-bg);
+}
+
+.badge.conflict {
+  background: var(--conflict-bg);
+  color: var(--error-text);
+}
+
+/* Files */
+
+.file-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.path {
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.save-state {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.editor {
+  display: block;
+  width: 100%;
+  height: calc(100vh - 210px);
+  min-height: 240px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  resize: none;
+  background: var(--bg);
+  color: var(--text);
+  tab-size: 4;
+}
+
+.image {
+  display: flex;
+  justify-content: center;
+  padding: 12px;
+  background: var(--panel);
+  border-radius: var(--radius);
+  margin-bottom: 14px;
+}
+
+.image img {
+  max-width: 100%;
+  max-height: 60vh;
+  object-fit: contain;
+}
+
+.meta-list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 16px;
+  margin: 0;
+  font-size: 13px;
+}
+
+.meta-list dt {
+  color: var(--muted);
+}
+
+.meta-list dd {
+  margin: 0;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+/* Diff */
+
+.diff {
+  margin-bottom: 16px;
+}
+
+.state {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.state.conflict {
+  color: var(--error-text);
+}
+
+.diff-body {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.5;
+  overflow: auto;
+}
+
+.diff-body span {
+  display: block;
+  white-space: pre;
+}
+
+.diff-body .add {
+  background: var(--add-bg);
+  color: var(--add-text);
+}
+
+.diff-body .del {
+  background: var(--del-bg);
+  color: var(--del-text);
+}
+
+.diff-body .hunk {
+  background: var(--hunk-bg);
+  color: var(--muted);
+}
+
+.diff-body .meta {
+  color: var(--muted);
+}
